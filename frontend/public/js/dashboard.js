@@ -76,10 +76,13 @@
       .map((o) => {
         const isDone = o.status === "Selesai";
         const badgeClass = isDone ? "badge-aman" : "badge-menipis";
+        const typeBadge = o.order_type === "Take Away"
+          ? `<span class="badge bg-warning text-dark ms-1">Take Away</span>`
+          : `<span class="badge bg-secondary ms-1">Dine In</span>`;
         return `
         <tr>
           <td class="ps-4">#${o.order_id}</td>
-          <td class="fw-semibold">${escapeHtml(o.customer_name)}</td>
+          <td class="fw-semibold">${escapeHtml(o.customer_name)} ${typeBadge}</td>
           <td>${escapeHtml(o.item_name)}</td>
           <td>${o.quantity}</td>
           <td>Rp ${rupiah.format(o.total_price)}</td>

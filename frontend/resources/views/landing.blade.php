@@ -369,6 +369,13 @@
                                 <label for="customerName" class="form-label fw-semibold small">Nama Pemesan / No. Meja</label>
                                 <input type="text" id="customerName" class="form-control" placeholder="Contoh: Aldilas - Meja 3" required>
                             </div>
+                            <div class="mb-3">
+                                <label for="orderType" class="form-label fw-semibold small">Tipe Pesanan</label>
+                                <select id="orderType" class="form-select" required>
+                                    <option value="Dine In" selected>Dine In (Makan di Tempat)</option>
+                                    <option value="Take Away">Take Away (Bawa Pulang)</option>
+                                </select>
+                            </div>
                             <div class="row g-2 mb-3">
                                 <div class="col-6">
                                     <label for="orderQty" class="form-label fw-semibold small">Jumlah Pesan</label>
@@ -587,6 +594,7 @@
             e.preventDefault();
             const itemId = document.getElementById("orderItemId").value;
             const customerName = document.getElementById("customerName").value.trim();
+            const orderType = document.getElementById("orderType").value;
             const quantity = Number(document.getElementById("orderQty").value);
             const notes = document.getElementById("orderNotes").value.trim();
             const alertBox = document.getElementById("order-alert");
@@ -601,6 +609,7 @@
                     headers: { "Content-Type": "application/json" },
                     body: JSON.stringify({
                         customer_name: customerName,
+                        order_type: orderType,
                         quantity: quantity,
                         notes: notes,
                     }),

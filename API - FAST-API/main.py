@@ -36,6 +36,7 @@ class Item(BaseModel):
 
 class OrderRequest(BaseModel):
     customer_name: str = Field(min_length=1)
+    order_type: str = "Dine In"
     quantity: int = Field(ge=1)
     notes: Optional[str] = ""
 
@@ -206,6 +207,7 @@ async def create_order(item_id: int, order: OrderRequest):
         "item_id": item_id,
         "item_name": item["name"],
         "customer_name": order.customer_name,
+        "order_type": order.order_type,
         "quantity": order.quantity,
         "total_price": total_price,
         "notes": order.notes,
