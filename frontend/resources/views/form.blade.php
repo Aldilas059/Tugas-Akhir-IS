@@ -44,6 +44,11 @@
                 <label for="description" class="form-label fw-semibold">Deskripsi</label>
                 <input type="text" id="description" class="form-control" placeholder="Espresso dengan susu">
             </div>
+            <div class="col-12">
+                <label for="photo" class="form-label fw-semibold">Foto Produk</label>
+                <input type="file" id="photo" name="photo" class="form-control" accept="image/*">
+                <img id="photo-preview" class="img-thumbnail mt-2 d-none" alt="Pratinjau foto" style="max-height: 160px">
+            </div>
         </div>
 
         <div class="d-flex flex-wrap gap-2 mt-4">
@@ -59,4 +64,16 @@
 @push('scripts')
 <script src="/js/form.js"></script>
 <script src="/js/delete.js"></script>
+<script>
+    document.getElementById('photo').addEventListener('change', function () {
+        const preview = document.getElementById('photo-preview');
+        const file = this.files[0];
+        if (file) {
+            preview.src = URL.createObjectURL(file);
+            preview.classList.remove('d-none');
+        } else {
+            preview.classList.add('d-none');
+        }
+    });
+</script>
 @endpush
