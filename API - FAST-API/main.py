@@ -2,7 +2,7 @@
 from fastapi import FastAPI, HTTPException, Depends, status
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 from fastapi.middleware.cors import CORSMiddleware
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 from typing import Optional
 from datetime import datetime, timedelta, timezone
 from jose import JWTError, jwt
@@ -29,7 +29,8 @@ app.add_middleware(
     allow_headers=["*"],
 )
 # JWT CONFIGURATION
-SECRET_KEY = "rahasia_super_aman_ganti_dengan_key_acak"
+
+SECRET_KEY = "5059a28f4ac246ea6af5419ffcd9ad9b70ca623221ec9ba6297ac448fb5007b5"
 ALGORITHM = "HS256"
 ACCESS_TOKEN_EXPIRE_MINUTES = 30
 # PASSWORD HASH
@@ -41,32 +42,17 @@ pwd_context = CryptContext(
 security = HTTPBearer()
 # MODEL DATA
 class Item(BaseModel):
-    name: Optional[str] = None
-    Umur: Optional[int] = None
-    description: Optional[str] = None
-    price: Optional[float] = None
+    name: str = Field(min_length=1)
+    category: str = Field(min_length=1)
+    price: float = Field(ge=0)
+    stock: int = Field(ge=0)
+    description: str = ""
 # MODEL LOGIN
 class LoginRequest(BaseModel):
     username: str
     password: str
 #Jika ingin mendapatkan hashed password bcrypt dari password seperti agung123, Anda bisa menggunakan Python dengan library bcrypt.
-#pip install bcrypt
-ppwd_context = CryptContext(
-    schemes=["bcrypt"],
-    deprecated="auto"
-)
 
-password = "agung123"
-
-hashed = pwd_context.hash(password)
-
-print("Password :", password)
-print("Hash     :", hashed)
-
-print(
-    "Verifikasi :",
-    pwd_context.verify(password, hashed)
-)
 # SIMULASI DATABASE USER
 users_db = {
     "admin": {
@@ -80,7 +66,12 @@ users_db = {
 }
 # SIMULASI DATABASE ITEM
 
-items_db = {}
+items_db = {
+    1: {"name": "Espresso", "category": "Coffee", "price": 18000, "stock": 40, "description": "Kopi hitam pekat"},
+    2: {"name": "Cappuccino", "category": "Coffee", "price": 22000, "stock": 35, "description": "Espresso dengan susu"},
+    3: {"name": "Matcha Latte", "category": "Non-Coffee", "price": 25000, "stock": 4, "description": "Matcha dengan susu"},
+    4: {"name": "Croissant", "category": "Snack", "price": 20000, "stock": 0, "description": "Roti mentega"},
+}
 # VERIFY PASSWORD
 def verify_password(
     plain_password: str,
@@ -156,6 +147,9 @@ def get_current_user(
         raise credentials_exception
 
     return user
+@app.get("/items")
+def read_items(current_user: dict = Depends(get_current_user)):
+    return [{"item_id": item_id, "item": item} for item_id, item in items_db.items()]
 # ROOT
 @app.get("/")
 async def root():
@@ -301,3 +295,4 @@ async def delete_item(
     }
 
 #pip install fastapi uvicorn python-jose[cryptography] passlib[bcrypt]
+
