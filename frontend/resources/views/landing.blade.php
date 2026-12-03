@@ -1,4 +1,3 @@
-@verbatim
 <!doctype html>
 <html lang="en" class="h-100">
 
@@ -26,6 +25,26 @@
 
     <!-- Custom Style -->
     <link rel="stylesheet" href="assets/css/style.css">
+
+    <!-- Style Section Menu -->
+    <style>
+        :root {
+            --espresso: #2b1a12;
+            --roast: #4a2c1d;
+            --caramel: #c68642;
+            --oat: #f3e9dc;
+        }
+
+        .porto-card { border-radius: 22px; overflow: hidden; background: #fff; box-shadow: 0 6px 22px rgba(74, 44, 29, .1); }
+        .menu-item { cursor: pointer; transition: transform .25s ease, box-shadow .25s ease; }
+        .menu-item:hover { transform: translateY(-6px); box-shadow: 0 12px 28px rgba(74, 44, 29, .18); }
+        .porto-img { overflow: hidden; aspect-ratio: 4 / 3; background: var(--oat); }
+        .porto-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .7s ease; }
+        .porto-card:hover .porto-img img { transform: scale(1.08); }
+        .porto-card .tag { display: inline-block; font-size: .8rem; font-weight: 700; color: var(--caramel); margin-bottom: .25rem; }
+        .porto-card h5 { margin-bottom: .35rem; }
+        .porto-card p { color: #6b5445; margin-bottom: 0; }
+    </style>
 </head>
 
 <body id="home" class="d-flex flex-column h-100">
@@ -53,7 +72,7 @@
                         <a class="nav-link mx-3" href="#about">About</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link mx-3" href="#portfolio">Portfolio</a>
+                        <a class="nav-link mx-3" href="#menu">Menu</a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link mx-3" href="#contact">Contact</a>
@@ -99,7 +118,7 @@
             </div>
         </div>
 
-        <!-- Services — styles: assets/css/services.css · script: assets/js/services.js · photos: assets/img/services/ (Unsplash License) -->
+        <!-- Services -->
         <link rel="stylesheet" href="assets/css/services.css">
         <section id="services">
             <div class="container">
@@ -170,15 +189,13 @@
         <script src="assets/js/services.js" defer></script>
         <!-- /Services -->
 
-        <!-- About (Coffee Shop) — styles: assets/css/about.css · script: assets/js/about.js · photos: assets/img/about/ (Unsplash License) -->
+        <!-- About (Coffee Shop) -->
         <link rel="stylesheet" href="assets/css/about.css?v=5">
         <section id="about" class="py-5">
             <div class="container">
                 <div class="ab-wrap">
-
-                    <!-- ===== Intro ===== -->
+                    <!-- Intro -->
                     <div class="row align-items-center g-5 ab-intro">
-                        <!-- Photo collage -->
                         <div class="col-lg-6">
                             <div class="ab-collage">
                                 <figure class="ab-photo ab-photo-main ab-reveal-img">
@@ -203,7 +220,6 @@
                             </div>
                         </div>
 
-                        <!-- Story -->
                         <div class="col-lg-6">
                             <span class="ab-eyebrow ab-reveal">About Us</span>
                             <h2 class="ab-title" data-ab-split>Crafted with passion, <em>served with soul.</em></h2>
@@ -233,7 +249,7 @@
                 </div>
             </div>
 
-            <!-- ===== Marquee ===== -->
+            <!-- Marquee -->
             <div class="ab-marquee" aria-hidden="true">
                 <div class="ab-marquee-track">
                     <span>Espresso</span><i>✦</i><span>Cappuccino</span><i>✦</i><span>Flat White</span><i>✦</i><span>Cold Brew</span><i>✦</i><span>Pour Over</span><i>✦</i><span>Mocha</span><i>✦</i>
@@ -242,7 +258,7 @@
             </div>
 
             <div class="container">
-                <!-- ===== Stats band ===== -->
+                <!-- Stats band -->
                 <div class="ab-band ab-reveal">
                     <div class="ab-band-bg" style="background-image:url('assets/img/about/interior.jpg')" data-ab-speed="-0.08"></div>
                     <div class="ab-band-inner">
@@ -259,7 +275,7 @@
                     </div>
                 </div>
 
-                <!-- ===== From bean to cup ===== -->
+                <!-- From bean to cup -->
                 <div class="ab-process-head">
                     <div>
                         <span class="ab-eyebrow ab-reveal">Our Process</span>
@@ -307,139 +323,74 @@
         <script src="assets/js/about.js?v=5" defer></script>
         <!-- /About -->
 
-        <!-- Portfolio -->
-        <!--
-  BAGIAN PORTFOLIO (tema coffee shop)
-  Ada 3 bagian. Tempel masing-masing di file index.html kamu:
-
-  1) CSS  -> tempel di dalam <style> di <head> (atau di assets/css/style.css, tanpa tag <style>)
-  2) HTML -> tempel menggantikan section "Portfolio" yang lama, di dalam <main>
-  3) JS   -> tempel sebelum </body>, setelah script Bootstrap
--->
-
-
-<!-- ============ 1) CSS ============ -->
-<style>
-        /* Variabel warna (hapus kalau sudah ada di file kamu) */
-        :root {
-            --espresso: #2b1a12;
-            --roast: #4a2c1d;
-            --caramel: #c68642;
-            --oat: #f3e9dc;
-        }
-
-        /* Portfolio + animasi scroll */
-        .porto-card { border-radius: 22px; overflow: hidden; background: #fff; box-shadow: 0 6px 22px rgba(74, 44, 29, .1); }
-        .porto-img { overflow: hidden; aspect-ratio: 4 / 3; background: var(--oat); }
-        .porto-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .7s ease; }
-        .porto-card:hover .porto-img img { transform: scale(1.08); }
-        .porto-card .tag { display: inline-block; font-size: .8rem; font-weight: 700; color: var(--caramel); margin-bottom: .25rem; }
-        .porto-card h5 { margin-bottom: .35rem; }
-        .porto-card p { color: #6b5445; margin-bottom: 0; }
-
-        /* Scroll reveal */
-        .reveal { opacity: 0; transform: translateY(36px) scale(.98); transition: opacity .8s ease, transform .8s cubic-bezier(.2, .7, .2, 1); }
-        .reveal.show { opacity: 1; transform: none; }
-        @media (prefers-reduced-motion: reduce) {
-            .reveal { opacity: 1; transform: none; transition: none; }
-        }
-</style>
-
-
-<!-- ============ 2) HTML ============ -->
-        <!-- Portfolio -->
-        <div id="portfolio" class="container text-center py-5">
+        <!-- Menu (Otomatis terhubung ke Backend FastAPI) -->
+        <div id="menu" class="container text-center py-5">
             <div class="row">
                 <div class="col-lg-8 mx-auto">
-                    <h3 class="fw-bold lh-2 mb-3">Our portfolio</h3>
-                    <p class="lead">Sebagian menu andalan dan sudut favorit di Kopi Senja.</p>
+                    <h3 class="fw-bold lh-2 mb-3">Our Menu</h3>
+                    <p class="lead">Pilih menu favoritmu, cek ketersediaan stok, dan pesan langsung di sini.</p>
                 </div>
             </div>
 
-            <div class="row text-start py-4">
-                <div class="col-lg-4 col-md-6 mb-4 reveal">
-                    <div class="porto-card h-100">
-                        <div class="porto-img"><img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=800&q=70" alt="Signature latte" loading="lazy"></div>
-                        <div class="p-4">
-                            <span class="tag">Signature</span>
-                            <h5>Senja Latte</h5>
-                            <p>Espresso, susu segar, dan gula aren dengan latte art khas kami.</p>
-                        </div>
+            <!-- Daftar kartu menu diisi otomatis oleh JavaScript -->
+            <div id="menu-list" class="row text-start py-4">
+                <div class="col-12 text-center text-muted py-4">Memuat daftar menu...</div>
+            </div>
+        </div>
+
+        <!-- Modal Pop-up Pemesanan & Detail Menu -->
+        <div class="modal fade" id="menuModal" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content border-0 overflow-hidden rounded-4 shadow">
+                    <div class="position-relative">
+                        <img id="modalMenuImg" src="" class="w-100" style="height: 230px; object-fit: cover;" alt="Detail Menu">
+                        <button type="button" class="btn-close bg-white p-2 rounded-circle position-absolute top-0 end-0 m-3 shadow-sm" data-bs-dismiss="modal" aria-label="Close"></button>
                     </div>
-                </div>
-                <div class="col-lg-4 col-md-6 mb-4 reveal" style="transition-delay: .12s;">
-                    <div class="porto-card h-100">
-                        <div class="porto-img"><img src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?auto=format&fit=crop&w=800&q=70" alt="Biji kopi dan secangkir kopi" loading="lazy"></div>
-                        <div class="p-4">
-                            <span class="tag">Single origin</span>
-                            <h5>Biji Kopi Pilihan</h5>
-                            <p>Disangrai medium, dijual per 200 gram untuk diseduh di rumah.</p>
+                    <div class="modal-body p-4 text-start">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span id="modalMenuTag" class="tag mb-0"></span>
+                            <span id="modalMenuStockBadge" class="badge"></span>
                         </div>
-                    </div>
-                </div>
-                <div class="col-lg-4 col-md-6 mb-4 reveal" style="transition-delay: .24s;">
-                    <div class="porto-card h-100">
-                        <div class="porto-img"><img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=800&q=70" alt="Cappuccino dengan latte art" loading="lazy"></div>
-                        <div class="p-4">
-                            <span class="tag">Classic</span>
-                            <h5>Cappuccino</h5>
-                            <p>Busa susu lembut dengan rasa espresso yang kuat dan seimbang.</p>
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <h4 id="modalMenuTitle" class="fw-bold mb-0"></h4>
+                            <span id="modalMenuPrice" class="fs-5 fw-bold text-dark"></span>
                         </div>
-                    </div>
-                </div>
-                <div class="col-lg-4 col-md-6 mb-4 reveal">
-                    <div class="porto-card h-100">
-                        <div class="porto-img"><img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=800&q=70" alt="Interior coffee shop" loading="lazy"></div>
-                        <div class="p-4">
-                            <span class="tag">Interior</span>
-                            <h5>Main Hall</h5>
-                            <p>Ruang utama dengan kursi kayu hangat dan cahaya yang lembut.</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-lg-4 col-md-6 mb-4 reveal" style="transition-delay: .12s;">
-                    <div class="porto-card h-100">
-                        <div class="porto-img"><img src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=800&q=70" alt="Sudut kafe dengan kursi" loading="lazy"></div>
-                        <div class="p-4">
-                            <span class="tag">Cozy corner</span>
-                            <h5>Reading Corner</h5>
-                            <p>Sudut tenang untuk membaca, bekerja, atau sekadar melamun.</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-lg-4 col-md-6 mb-4 reveal" style="transition-delay: .24s;">
-                    <div class="porto-card h-100">
-                        <div class="porto-img"><img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=800&q=70" alt="Kopi yang sedang diseduh" loading="lazy"></div>
-                        <div class="p-4">
-                            <span class="tag">Manual brew</span>
-                            <h5>V60 Pour Over</h5>
-                            <p>Diseduh perlahan untuk rasa yang bersih dan aroma yang jelas.</p>
-                        </div>
+                        <p id="modalMenuDesc" class="text-muted small mb-3"></p>
+
+                        <hr>
+
+                        <!-- Alert status pesanan -->
+                        <div id="order-alert" class="alert d-none py-2 small" role="alert"></div>
+
+                        <!-- Form Pemesanan -->
+                        <form id="orderForm">
+                            <input type="hidden" id="orderItemId">
+                            <div class="mb-3">
+                                <label for="customerName" class="form-label fw-semibold small">Nama Pemesan / No. Meja</label>
+                                <input type="text" id="customerName" class="form-control" placeholder="Contoh: Aldilas - Meja 3" required>
+                            </div>
+                            <div class="row g-2 mb-3">
+                                <div class="col-6">
+                                    <label for="orderQty" class="form-label fw-semibold small">Jumlah Pesan</label>
+                                    <input type="number" id="orderQty" class="form-control" value="1" min="1" required>
+                                </div>
+                                <div class="col-6">
+                                    <label class="form-label fw-semibold small">Total Harga</label>
+                                    <input type="text" id="orderTotalPreview" class="form-control bg-light fw-bold" readonly>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label for="orderNotes" class="form-label fw-semibold small">Catatan (Opsional)</label>
+                                <input type="text" id="orderNotes" class="form-control" placeholder="Less sugar, es terpisah, dll.">
+                            </div>
+                            <button type="submit" id="btnSubmitOrder" class="btn btn-dark w-100 rounded-pill py-2 fw-semibold">
+                                <i class="bi bi-bag-check me-1"></i> Kirim Pesanan
+                            </button>
+                        </form>
                     </div>
                 </div>
             </div>
         </div>
-
-
-<!-- ============ 3) JS ============ -->
-<script>
-        (function () {
-            var items = document.querySelectorAll('.reveal');
-            if (!('IntersectionObserver' in window)) {
-                items.forEach(function (el) { el.classList.add('show'); });
-                return;
-            }
-            var io = new IntersectionObserver(function (entries) {
-                entries.forEach(function (e) {
-                    if (e.isIntersecting) {
-                        e.target.classList.add('show');
-                        io.unobserve(e.target);
-                    }
-                });
-            }, { threshold: 0.15 });
-            items.forEach(function (el) { io.observe(el); });
-        })();
-    </script>
 
         <!-- Contact -->
         <div id="contact" class="container text-center pt-4 pb-5">
@@ -520,7 +471,167 @@
     <!-- Popper and Bootstrap JS -->
     <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js" integrity="sha384-oBqDVmMz9ATKxIep9tiCxS/Z9fNfEXiDAYTujMAeBAsjFuCZSmKbSSUnQlmh/jp3" crossorigin="anonymous"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.min.js" integrity="sha384-cuYeSxntonz0PPNlHhBs68uyIAVpIIOZZ5JqeqvYYIcEL727kskC66kF92t6Xl2V" crossorigin="anonymous"></script>
+
+    <!-- Script Menu Dinamis, Stok & Pemesanan -->
+    <script>
+        const BACKEND_URL = "http://127.0.0.1:8000";
+        const FALLBACK_IMG = "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=800&q=70";
+        let menuData = [];
+        let selectedPrice = 0;
+
+        function formatRupiah(num) {
+            return "Rp " + Number(num).toLocaleString("id-ID");
+        }
+
+        // 1. Ambil daftar menu, foto, dan stok dari FastAPI
+        async function fetchMenus() {
+            const container = document.getElementById("menu-list");
+            try {
+                const res = await fetch(`${BACKEND_URL}/items`);
+                if (!res.ok) throw new Error("Gagal mengambil data menu");
+                menuData = await res.json();
+
+                if (menuData.length === 0) {
+                    container.innerHTML = '<div class="col-12 text-center text-muted py-4">Belum ada menu tersedia.</div>';
+                    return;
+                }
+
+                container.innerHTML = menuData.map(({ item_id, item }) => {
+                    const isHabis = item.stock <= 0;
+                    const photo = item.photo || FALLBACK_IMG;
+                    const stockBadge = isHabis
+                        ? `<span class="badge bg-danger">Stok Habis</span>`
+                        : `<span class="badge bg-success-subtle text-success border border-success-subtle">Stok: ${item.stock}</span>`;
+
+                    return `
+                    <div class="col-lg-4 col-md-6 mb-4">
+                        <div class="porto-card menu-item h-100 ${isHabis ? 'opacity-75' : ''}" role="button"
+                             data-bs-toggle="modal" data-bs-target="#menuModal" data-id="${item_id}">
+                            <div class="porto-img">
+                                <img src="${photo}" alt="${item.name}" loading="lazy" onerror="this.src='${FALLBACK_IMG}'">
+                            </div>
+                            <div class="p-4">
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <span class="tag mb-0">${item.category}</span>
+                                    ${stockBadge}
+                                </div>
+                                <div class="d-flex justify-content-between align-items-center mb-1">
+                                    <h5 class="mb-0">${item.name}</h5>
+                                    <span class="fw-bold text-dark">${formatRupiah(item.price)}</span>
+                                </div>
+                                <p class="mb-0 text-muted small">${item.description || ''}</p>
+                            </div>
+                        </div>
+                    </div>`;
+                }).join("");
+            } catch (err) {
+                container.innerHTML = `<div class="col-12 text-center text-danger py-4">Tidak dapat terhubung ke backend (${BACKEND_URL}). Pastikan uvicorn berjalan.</div>`;
+            }
+        }
+
+        // 2. Isi data modal saat kartu menu diklik
+        const menuModal = document.getElementById("menuModal");
+        menuModal.addEventListener("show.bs.modal", function (event) {
+            const card = event.relatedTarget;
+            if (!card) return;
+
+            const id = Number(card.getAttribute("data-id"));
+            const found = menuData.find((m) => m.item_id === id);
+            if (!found) return;
+
+            const { item } = found;
+            selectedPrice = item.price;
+
+            document.getElementById("orderItemId").value = id;
+            document.getElementById("modalMenuTitle").textContent = item.name;
+            document.getElementById("modalMenuTag").textContent = item.category;
+            document.getElementById("modalMenuPrice").textContent = formatRupiah(item.price);
+            document.getElementById("modalMenuImg").src = item.photo || FALLBACK_IMG;
+            document.getElementById("modalMenuDesc").textContent = item.description || "";
+
+            const alertBox = document.getElementById("order-alert");
+            alertBox.classList.add("d-none");
+
+            const qtyInput = document.getElementById("orderQty");
+            const submitBtn = document.getElementById("btnSubmitOrder");
+            const stockBadge = document.getElementById("modalMenuStockBadge");
+
+            if (item.stock <= 0) {
+                stockBadge.className = "badge bg-danger";
+                stockBadge.textContent = "Stok Habis";
+                qtyInput.value = 0;
+                qtyInput.disabled = true;
+                submitBtn.disabled = true;
+                submitBtn.textContent = "Stok Habis";
+                document.getElementById("orderTotalPreview").value = "Rp 0";
+            } else {
+                stockBadge.className = "badge bg-success";
+                stockBadge.textContent = `Tersedia: ${item.stock}`;
+                qtyInput.disabled = false;
+                qtyInput.value = 1;
+                qtyInput.max = item.stock;
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = `<i class="bi bi-bag-check me-1"></i> Kirim Pesanan`;
+                document.getElementById("orderTotalPreview").value = formatRupiah(item.price);
+            }
+        });
+
+        // Hitung total harga otomatis saat jumlah diubah
+        document.getElementById("orderQty").addEventListener("input", function () {
+            const qty = Math.max(1, Number(this.value));
+            document.getElementById("orderTotalPreview").value = formatRupiah(selectedPrice * qty);
+        });
+
+        // 3. Kirim pesanan ke Backend FastAPI
+        document.getElementById("orderForm").addEventListener("submit", async function (e) {
+            e.preventDefault();
+            const itemId = document.getElementById("orderItemId").value;
+            const customerName = document.getElementById("customerName").value.trim();
+            const quantity = Number(document.getElementById("orderQty").value);
+            const notes = document.getElementById("orderNotes").value.trim();
+            const alertBox = document.getElementById("order-alert");
+            const submitBtn = document.getElementById("btnSubmitOrder");
+
+            submitBtn.disabled = true;
+            submitBtn.textContent = "Mengirim pesanan...";
+
+            try {
+                const res = await fetch(`${BACKEND_URL}/items/${itemId}/order`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        customer_name: customerName,
+                        quantity: quantity,
+                        notes: notes,
+                    }),
+                });
+
+                const result = await res.json();
+                if (!res.ok) throw new Error(result.detail || "Gagal mengirim pesanan.");
+
+                alertBox.className = "alert alert-success py-2 small";
+                alertBox.textContent = `${result.message} Total: ${formatRupiah(result.order.total_price)}. Sisa stok: ${result.remaining_stock}.`;
+                alertBox.classList.remove("d-none");
+
+                // Muat ulang daftar menu agar stok di landing page langsung berkurang
+                await fetchMenus();
+
+                setTimeout(() => {
+                    bootstrap.Modal.getInstance(menuModal).hide();
+                    document.getElementById("orderForm").reset();
+                }, 1500);
+            } catch (err) {
+                alertBox.className = "alert alert-danger py-2 small";
+                alertBox.textContent = err.message;
+                alertBox.classList.remove("d-none");
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = `<i class="bi bi-bag-check me-1"></i> Kirim Pesanan`;
+            }
+        });
+
+        document.addEventListener("DOMContentLoaded", fetchMenus);
+    </script>
+
 </body>
 
 </html>
-@endverbatim
