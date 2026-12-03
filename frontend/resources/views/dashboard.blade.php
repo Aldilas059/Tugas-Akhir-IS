@@ -33,7 +33,7 @@
     <div class="table-responsive">
         <table class="table table-hover align-middle">
             <thead>
-                <tr><th class="ps-4">ID</th><th>Nama</th><th>Kategori</th><th>Harga</th><th>Stock</th><th>Status</th><th>Aksi</th></tr>
+                <tr><th class="ps-4">ID</th><th>Foto</th><th>Nama</th><th>Kategori</th><th>Harga</th><th>Stock</th><th>Status</th><th>Aksi</th></tr>
             </thead>
             <tbody id="items-table-body"></tbody>
         </table>

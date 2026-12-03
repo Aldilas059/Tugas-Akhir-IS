@@ -34,7 +34,7 @@
     );
 
     if (rows.length === 0) {
-      body.innerHTML = '<tr><td colspan="7" class="text-center text-muted py-4">Belum ada data.</td></tr>';
+      body.innerHTML = '<tr><td colspan="8" class="text-center text-muted py-4">Belum ada data.</td></tr>';
       return;
     }
 
@@ -44,6 +44,9 @@
         return `
         <tr data-id="${item_id}" class="${item_id === selectedId ? "row-active" : ""}">
           <td>${item_id}</td>
+          <td>${item.photo
+            ? `<img src="${escapeHtml(item.photo)}" alt="Foto ${escapeHtml(item.name)}" width="48" height="48" class="rounded" style="object-fit:cover">`
+            : '<span class="text-muted">—</span>'}</td>
           <td class="fw-semibold">${escapeHtml(item.name)}</td>
           <td>${escapeHtml(item.category)}</td>
           <td>Rp ${rupiah.format(item.price)}</td>
@@ -61,13 +64,13 @@
   function renderPreview() {
     const found = items.find((i) => i.item_id === selectedId);
     preview.textContent = found
-      ? "// ID " + found.item_id + "\n" + JSON.stringify(found.item, null, 2)
+      ? "// ID " + found.item_id + "\n" + JSON.stringify(found.item, (key, value) => (key === "photo" && value ? "(foto)" : value), 2)
       : "Klik salah satu baris untuk melihat JSON-nya.";
   }
 
   async function load() {
     alertBox.classList.add("d-none");
-    body.innerHTML = '<tr><td colspan="7" class="text-center text-muted py-4">Memuat data...</td></tr>';
+    body.innerHTML = '<tr><td colspan="8" class="text-center text-muted py-4">Memuat data...</td></tr>';
     try {
       const data = await apiFetch("/items");
       items = data.sort((a, b) => a.item_id - b.item_id);
@@ -80,7 +83,7 @@
       setApiStatus(false);
       items = [];
       renderCards();
-      body.innerHTML = '<tr><td colspan="7" class="text-center text-muted py-4">Data tidak dapat dimuat.</td></tr>';
+      body.innerHTML = '<tr><td colspan="8" class="text-center text-muted py-4">Data tidak dapat dimuat.</td></tr>';
       alertBox.textContent = error.message;
       alertBox.classList.remove("d-none");
     }
