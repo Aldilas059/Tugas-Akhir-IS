@@ -5,11 +5,11 @@
     <!-- Required meta tags -->
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <meta name="description" content="Website Company Profile Digital Creative">
-    <meta name="author" content="agung tri utomo">
+    <meta name="description" content="Website Web Coffe">
+    <meta name="author" content="Kelompok 5">
 
     <!-- Title -->
-    <title>Digital Creative</title>
+    <title>Web Coffee</title>
 
     <!-- Favicon icon -->
     <link rel="shortcut icon" href="assets/img/coffee-logo.ico" type="image/x-icon">
@@ -83,16 +83,16 @@
                 </ul>
                 <!-- Social Media -->
                 <div class="d-flex mt-3 ms-3 mt-md-0 ms-md-0">
-                    <a href="https://facebook.com/pustaka.koding" target="_blank" class="btn btn-social-media me-3">
+                    <a href="#" target="_blank" class="btn btn-social-media me-3">
                         <i class="bi bi-facebook"></i>
                     </a>
-                    <a href="https://www.instagram.com/pustakakoding/" target="_blank" class="btn btn-social-media me-3">
+                    <a href="#" target="_blank" class="btn btn-social-media me-3">
                         <i class="bi bi-instagram"></i>
                     </a>
-                    <a href="https://www.youtube.com/channel/UCbgv9z5lRwtXX_lUZ5-x8Ew" target="_blank" class="btn btn-social-media me-3">
+                    <a href="#" target="_blank" class="btn btn-social-media me-3">
                         <i class="bi bi-youtube"></i>
                     </a>
-                    <a href="https://github.com/pustakakoding" target="_blank" class="btn btn-social-media">
+                    <a href="https://github.com/Aldilas059/Tugas-Akhir-IS.git" target="_blank" class="btn btn-social-media">
                         <i class="bi bi-github"></i>
                     </a>
                 </div>
@@ -110,7 +110,7 @@
                 </div>
                 <div class="col-lg-7">
                     <h1 class="fw-bold lh-2 mb-4">Coffee Web Find your ideal coffee</h1>
-                    <p class="lead mb-5">Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s.</p>
+                    <p class="lead mb-5">Crafted from freshly roasted specialty beans and brewed to perfection. Explore our signature menu, check real-time availability, and place your order directly from your table or for takeaway.</p>
                     <div class="d-grid gap-2 d-md-flex justify-content-md-start">
                         <a href="https://api.whatsapp.com/send?phone=6285705041214&text=Assalamualaikum.." class="btn btn-primary rounded-pill px-4 py-2 whatsapp-btn"><i class="bi bi-whatsapp me-2"></i> Let's talk with us</a>
                     </div>
