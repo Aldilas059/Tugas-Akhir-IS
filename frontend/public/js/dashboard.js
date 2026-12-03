@@ -1,9 +1,11 @@
 // dashboard.js (Aldilas)
 (function () {
   let items = [];
+  let orders = [];
   let selectedId = null;
 
   const body = document.getElementById("items-table-body");
+  const ordersBody = document.getElementById("orders-table-body");
   const search = document.getElementById("search");
   const preview = document.getElementById("json-preview");
   const alertBox = document.getElementById("dashboard-alert");
@@ -24,7 +26,8 @@
   function renderCards() {
     document.getElementById("total-items").textContent = items.length;
     document.getElementById("total-stock").textContent = items.reduce((sum, i) => sum + i.item.stock, 0);
-    document.getElementById("low-stock").textContent = items.filter((i) => i.item.stock <= 5).length;
+    const totalOrdersEl = document.getElementById("total-orders");
+    if (totalOrdersEl) totalOrdersEl.textContent = orders.length;
   }
 
   function renderTable() {
@@ -43,7 +46,7 @@
         const st = statusOf(item.stock);
         return `
         <tr data-id="${item_id}" class="${item_id === selectedId ? "row-active" : ""}">
-          <td>${item_id}</td>
+          <td class="ps-4">${item_id}</td>
           <td>${item.photo
             ? `<img src="${escapeHtml(item.photo)}" alt="Foto ${escapeHtml(item.name)}" width="48" height="48" class="rounded" style="object-fit:cover">`
             : '<span class="text-muted">—</span>'}</td>
@@ -61,6 +64,39 @@
       .join("");
   }
 
+  function renderOrdersTable() {
+    if (!ordersBody) return;
+    if (orders.length === 0) {
+      ordersBody.innerHTML = '<tr><td colspan="8" class="text-center text-muted py-4">Belum ada pesanan masuk.</td></tr>';
+      return;
+    }
+
+    ordersBody.innerHTML = orders
+      .slice()
+      .reverse()
+      .map((o) => {
+        const isDone = o.status === "Selesai";
+        const badgeClass = isDone ? "badge-aman" : "badge-menipis";
+        return `
+        <tr>
+          <td class="ps-4">#${o.order_id}</td>
+          <td class="fw-semibold">${escapeHtml(o.customer_name)}</td>
+          <td>${escapeHtml(o.item_name)}</td>
+          <td>${o.quantity}</td>
+          <td>Rp ${rupiah.format(o.total_price)}</td>
+          <td class="small text-muted">${escapeHtml(o.notes || "-")}</td>
+          <td><span class="badge-status ${badgeClass}">${escapeHtml(o.status)}</span></td>
+          <td class="text-nowrap">
+            ${!isDone
+              ? `<button class="btn btn-sm btn-success btn-complete-order" data-order-id="${o.order_id}" title="Tandai Selesai"><i class="bi bi-check2-circle"></i> Selesai</button>`
+              : ""}
+            <button class="btn btn-sm btn-outline-danger btn-delete-order" data-order-id="${o.order_id}" title="Hapus Pesanan"><i class="bi bi-trash"></i></button>
+          </td>
+        </tr>`;
+      })
+      .join("");
+  }
+
   function renderPreview() {
     const found = items.find((i) => i.item_id === selectedId);
     preview.textContent = found
@@ -68,16 +104,33 @@
       : "Klik salah satu baris untuk melihat JSON-nya.";
   }
 
+  async function loadOrders() {
+    try {
+      orders = await apiFetch("/orders");
+      renderCards();
+      renderOrdersTable();
+    } catch (err) {
+      if (ordersBody) {
+        ordersBody.innerHTML = '<tr><td colspan="8" class="text-center text-danger py-4">Gagal memuat pesanan.</td></tr>';
+      }
+    }
+  }
+
   async function load() {
     alertBox.classList.add("d-none");
     body.innerHTML = '<tr><td colspan="8" class="text-center text-muted py-4">Memuat data...</td></tr>';
     try {
-      const data = await apiFetch("/items");
-      items = data.sort((a, b) => a.item_id - b.item_id);
+      const [itemsData, ordersData] = await Promise.all([
+        apiFetch("/items"),
+        apiFetch("/orders").catch(() => []),
+      ]);
+      items = itemsData.sort((a, b) => a.item_id - b.item_id);
+      orders = ordersData;
       setApiStatus(true);
       if (!items.some((i) => i.item_id === selectedId)) selectedId = null;
       renderCards();
       renderTable();
+      renderOrdersTable();
       renderPreview();
     } catch (error) {
       setApiStatus(false);
@@ -87,6 +140,43 @@
       alertBox.textContent = error.message;
       alertBox.classList.remove("d-none");
     }
+  }
+
+  if (ordersBody) {
+    ordersBody.addEventListener("click", async (event) => {
+      const completeBtn = event.target.closest(".btn-complete-order");
+      if (completeBtn) {
+        const orderId = completeBtn.dataset.orderId;
+        completeBtn.disabled = true;
+        try {
+          const res = await apiFetch(`/orders/${orderId}`, {
+            method: "PATCH",
+            body: JSON.stringify({ status: "Selesai" }),
+          });
+          showToast(res.message, "success");
+          await loadOrders();
+        } catch (err) {
+          showToast(err.message, "danger");
+          completeBtn.disabled = false;
+        }
+        return;
+      }
+
+      const delOrderBtn = event.target.closest(".btn-delete-order");
+      if (delOrderBtn) {
+        const orderId = delOrderBtn.dataset.orderId;
+        if (!confirm(`Hapus riwayat pesanan #${orderId}?`)) return;
+        delOrderBtn.disabled = true;
+        try {
+          const res = await apiFetch(`/orders/${orderId}`, { method: "DELETE" });
+          showToast(res.message, "success");
+          await loadOrders();
+        } catch (err) {
+          showToast(err.message, "danger");
+          delOrderBtn.disabled = false;
+        }
+      }
+    });
   }
 
   body.addEventListener("click", (event) => {
@@ -100,7 +190,10 @@
 
   search.addEventListener("input", renderTable);
   document.getElementById("btn-refresh").addEventListener("click", load);
+  document.getElementById("btn-refresh-orders")?.addEventListener("click", loadOrders);
   document.addEventListener("items:changed", load);
+
+  setInterval(loadOrders, 10000);
 
   load();
 })();

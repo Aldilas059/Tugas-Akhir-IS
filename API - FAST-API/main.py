@@ -32,12 +32,15 @@ class Item(BaseModel):
     price: float = Field(ge=0)
     stock: int = Field(ge=0)
     description: str = ""
-    photo: Optional[str] = None  # URL atau Base64 dari admin
+    photo: Optional[str] = None
 
 class OrderRequest(BaseModel):
     customer_name: str = Field(min_length=1)
     quantity: int = Field(ge=1)
     notes: Optional[str] = ""
+
+class OrderStatusUpdate(BaseModel):
+    status: str
 
 class LoginRequest(BaseModel):
     username: str
@@ -53,7 +56,7 @@ users_db = {
     }
 }
 
-# SIMULASI DATABASE ITEM (sudah dilengkapi foto default)
+# SIMULASI DATABASE ITEM
 items_db = {
     1: {
         "name": "Espresso",
@@ -199,13 +202,14 @@ async def create_order(item_id: int, order: OrderRequest):
     total_price = item["price"] * order.quantity
 
     new_order = {
-        "order_id": len(orders_db) + 1,
+        "order_id": (orders_db[-1]["order_id"] + 1) if orders_db else 1,
         "item_id": item_id,
         "item_name": item["name"],
         "customer_name": order.customer_name,
         "quantity": order.quantity,
         "total_price": total_price,
         "notes": order.notes,
+        "status": "Menunggu",
         "created_at": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S"),
     }
     orders_db.append(new_order)
@@ -220,3 +224,25 @@ async def create_order(item_id: int, order: OrderRequest):
 @app.get("/orders")
 async def read_orders(current_user: dict = Depends(get_current_user)):
     return orders_db
+
+# UBAH STATUS PESANAN JADI SELESAI DI ADMIN (Wajib JWT)
+@app.patch("/orders/{order_id}")
+async def update_order_status(
+    order_id: int,
+    payload: OrderStatusUpdate,
+    current_user: dict = Depends(get_current_user)
+):
+    for order in orders_db:
+        if order["order_id"] == order_id:
+            order["status"] = payload.status
+            return {"message": f"Status pesanan #{order_id} diubah menjadi {payload.status}", "order": order}
+    raise HTTPException(status_code=404, detail="Pesanan tidak ditemukan")
+
+# HAPUS PESANAN DI ADMIN (Wajib JWT)
+@app.delete("/orders/{order_id}")
+async def delete_order(order_id: int, current_user: dict = Depends(get_current_user)):
+    for i, order in enumerate(orders_db):
+        if order["order_id"] == order_id:
+            orders_db.pop(i)
+            return {"message": f"Pesanan #{order_id} berhasil dihapus"}
+    raise HTTPException(status_code=404, detail="Pesanan tidak ditemukan")
