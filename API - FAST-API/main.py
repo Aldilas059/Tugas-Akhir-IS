@@ -18,7 +18,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-SECRET_KEY = "5059a28f4ac246ea6af5419ffcd9ad9b70ca623221ec9ba6297ac448fb5007b5"
+SECRET_KEY = "e79c3c0a91a1acd42651b7b8f24f74a8b5e487ebe4bc920e70d45c142a2db9fa"
 ALGORITHM = "HS256"
 ACCESS_TOKEN_EXPIRE_MINUTES = 30
 
@@ -48,10 +48,10 @@ class LoginRequest(BaseModel):
 
 # SIMULASI DATABASE USER
 users_db = {
-    "admin": {
-        "username": "admin",
-        # Password: agung123
-        "hashed_password": "$2b$12$CIbJ.ODZfx3Q/iimd6jhaOZWTrlcRjfR2ZHGe2GaW1Jkksl2BhOXq",
+    "kelompok5": {
+        "username": "kelompok5",
+        # Password: kelompok_5
+        "hashed_password": "$2b$12$0LHVjhD7i9iZEO10hCuSDeOfXv78AK3ZZ0u4.wCM1tN0HOgDznyeq",
         "role": "admin",
     }
 }
