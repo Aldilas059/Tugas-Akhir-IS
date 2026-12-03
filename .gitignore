@@ -1,0 +1,5 @@
+env/
+__pycache__/
+.env
+/frontend/vendor/
+/frontend/node_modules/

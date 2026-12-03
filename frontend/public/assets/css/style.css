@@ -1,0 +1,131 @@
+body {
+  font-family: Raleway, sans-serif;
+  background: #f6f8fd;
+}
+
+.bg-nav {
+  background-color: #f6f8fd;
+}
+
+.mt--2 {
+  margin-top: -0.5rem !important;
+}
+
+.hr-dotted {
+  border-top: 1px dotted;
+  opacity: .25;
+}
+
+.navbar-light .navbar-nav .nav-link {
+  color: #212529 !important;
+  font-size: 16px;
+  font-weight: 600;
+  transition: all 0.4s;
+}
+
+.navbar-light .navbar-nav .nav-link:hover {
+  color: #552B00 !important;
+}
+
+.feature-icon-1 {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 5rem;
+  height: 5rem;
+  font-size: 3rem;
+  color: #fff;
+  border-radius: 100%;
+}
+
+.btn-social-media {
+  color: #31316a;
+  background-color: #cdcfdf;
+  border-color: #cdcfdf;
+  width: 2rem;
+  height: 2rem;
+  padding: 1.2rem;
+  text-align: center;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 100%;
+}
+
+.btn-social-media:hover {
+  color: #fff;
+  background-color: #552B00;
+  border-color: #552B00;
+}
+
+.whatsapp-btn {
+    background-color: #552a00bd;
+    border-color: #552a00bd;
+}
+
+.whatsapp-btn:hover {
+    background-color: #3d1e00cf;
+    border-color: #3d1e00cf;
+}
+
+/* Footer */
+.footer .copyright a {
+  color: #ee5050;
+  text-decoration: none;
+}
+
+.footer .copyright a:hover {
+  color: #eb2d2d;
+}
+
+.footer .link a {
+  color: #212529;
+  text-decoration: none;
+}
+
+.footer .link a:hover {
+  color: #552B00;
+}
+
+/* css aldilas */
+body, .bg-nav {
+  background-color: #fdfbf7 !important;
+}
+
+.text-coffe {
+  color: #8b5e34 !important;
+}
+
+.text-coffe-dark{
+  color: #4a3627 !important;
+}
+
+.text-coffe-accent{
+  color: #d4a373 !important;
+}
+
+.bg-coffe-light{
+  background-color: #fff9f2 !important;
+}
+
+.bg-coffe-dark{
+  background-color: #3e2723 !important;
+}
+
+.border-coffe{
+  border-color: #8b5e34 !important;
+}
+
+.navbar-light .navbar-nav .nav-link:hover{
+  color: #8b5e34 !important;
+}
+
+.footer.bg-coffe-dark .copyright a,
+.footer.bg-coffe-dark .link a {
+  transition: all 0.3s ease;
+}
+
+.footer.bg-coffe-dark .copyright a:hover,
+.footer.bg-coffe-dark .link a:hover{
+  color: #d4a373 !important;
+}
