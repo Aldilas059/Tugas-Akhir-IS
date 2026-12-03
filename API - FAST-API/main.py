@@ -45,6 +45,9 @@ class Item(BaseModel):
     Umur: Optional[int] = None
     description: Optional[str] = None
     price: Optional[float] = None
+    category: Optional[str] = None
+    stock: Optional[int] = None
+    photo: Optional[str] = None   # foto sebagai data URL (base64)
 # MODEL LOGIN
 class LoginRequest(BaseModel):
     username: str

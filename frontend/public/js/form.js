@@ -5,7 +5,12 @@
   const idStatus = $("id-status");
   const alertBox = $("form-alert");
   const deleteBtn = $("btn-delete-form");
+  const photoInput = $("photo");
+  const photoPreview = $("photo-preview");
   const fields = ["name", "category", "price", "stock", "description"];
+
+  // foto yang sudah tersimpan untuk item yang sedang dimuat (data URL)
+  let currentPhoto = null;
 
   function showAlert(message, type) {
     alertBox.className = "alert alert-" + type;
@@ -32,9 +37,26 @@
     deleteBtn.dataset.name = $("name").value.trim();
   }
 
+  function clearPhoto() {
+    photoInput.value = "";
+    photoPreview.removeAttribute("src");
+    photoPreview.classList.add("d-none");
+  }
+
+  function fileToDataUrl(file) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(reader.result);
+      reader.onerror = () => reject(new Error("Gagal membaca foto."));
+      reader.readAsDataURL(file);
+    });
+  }
+
   function resetForm() {
     idInput.value = "";
     fields.forEach((f) => ($(f).value = f === "category" ? "Coffee" : ""));
+    clearPhoto();
+    currentPhoto = null;
     setIdStatus(null);
     hideAlert();
     syncDeleteButton();
@@ -42,6 +64,12 @@
 
   function fillForm(item) {
     fields.forEach((f) => ($(f).value = item[f] ?? ""));
+    clearPhoto();
+    currentPhoto = item.photo || null;
+    if (currentPhoto) {
+      photoPreview.src = currentPhoto;
+      photoPreview.classList.remove("d-none");
+    }
     syncDeleteButton();
   }
 
@@ -61,12 +89,18 @@
       throw new Error("Harga harus diisi dan tidak boleh negatif.");
     if (stockText === "" || Number(stockText) < 0 || !Number.isInteger(Number(stockText)))
       throw new Error("Stock harus diisi berupa bilangan bulat dan tidak boleh negatif.");
+
+    const photo = photoInput.files[0];
+    if (photo && !photo.type.startsWith("image/")) throw new Error("File foto harus berupa gambar.");
+    if (photo && photo.size > 2 * 1024 * 1024) throw new Error("Ukuran foto maksimal 2 MB.");
+
     return {
       name,
       category: $("category").value,
       price: Number(priceText),
       stock: Number(stockText),
       description: $("description").value.trim(),
+      photo,
     };
   }
 
@@ -91,8 +125,15 @@
     hideAlert();
     try {
       const id = readId();
-      const product = readProduct();
-      const result = await apiFetch("/items/" + id, { method, body: JSON.stringify(product) });
+      const { photo, ...data } = readProduct();
+
+      // foto dikirim sebagai data URL (base64) di dalam JSON.
+      // PUT mengganti seluruh item, jadi foto lama ikut dikirim jika tidak memilih foto baru.
+      if (photo) data.photo = await fileToDataUrl(photo);
+      else if (currentPhoto) data.photo = currentPhoto;
+
+      const result = await apiFetch("/items/" + id, { method, body: JSON.stringify(data) });
+      currentPhoto = data.photo || null;
       setIdStatus(true);
       syncDeleteButton();
       showAlert(result.message, "success");
