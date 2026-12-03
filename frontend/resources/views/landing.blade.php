@@ -143,8 +143,8 @@
                         <div class="sv-body">
                             <span class="sv-icon" aria-hidden="true"><i class="bi bi-bag"></i></span>
                             <h3>Takeaway &amp; Pickup</h3>
-                            <p>Order ahead on WhatsApp and collect your drink at the counter, ready when you are.</p>
-                            <a href="https://api.whatsapp.com/send?phone=6281377783334&amp;text=Hello%2C%20I%20would%20like%20to%20place%20a%20takeaway%20order." class="sv-link" target="_blank" rel="noopener">Order now <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+                            <p>Order ahead on our website and collect your drink at the counter, ready when you are.</p>
+                            <a href="#menu" class="sv-link">Order now <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
                         </div>
                     </article>
                     <article class="sv-card sv-reveal">
