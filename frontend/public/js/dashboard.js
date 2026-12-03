@@ -1,4 +1,3 @@
-// dashboard.js (Aldilas)
 (function () {
   let items = [];
   let orders = [];
